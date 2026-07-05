@@ -1,0 +1,569 @@
+/* =========================================================
+   Portfolio Design Tokens
+   ========================================================= */
+
+:root {
+  --background-primary: #020511;
+  --background-secondary: #080b12;
+  --background-surface: #0b1120;
+
+  --text-primary: #ffffff;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --accent-color: #38bdf8;
+  --accent-bright: #00e5ff;
+  --accent-purple: #8b5cf6;
+
+  --focus-color: rgba(56, 189, 248, 0.95);
+  --selection-text: #031018;
+
+  --navbar-height: 94px;
+
+  font-family:
+    Inter,
+    Poppins,
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Roboto,
+    Helvetica,
+    Arial,
+    sans-serif;
+
+  color: var(--text-primary);
+  background-color: var(--background-primary);
+
+  color-scheme: dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+
+/* =========================================================
+   Global Reset
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text-primary);
+  background-color: var(--background-primary);
+
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--navbar-height) + 8px);
+
+  scrollbar-color:
+    rgba(56, 189, 248, 0.45)
+    rgba(2, 5, 17, 0.9);
+
+  scrollbar-width: thin;
+}
+
+body {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text-primary);
+  background-color: var(--background-primary);
+
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  isolation: isolate;
+
+  overflow-x: hidden;
+}
+
+@supports (min-height: 100dvh) {
+  #root {
+    min-height: 100dvh;
+  }
+}
+
+@supports (overflow: clip) {
+  body,
+  #root {
+    overflow-x: clip;
+  }
+}
+
+
+/* =========================================================
+   Base Typography and Elements
+   ========================================================= */
+
+body,
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+figure,
+blockquote,
+dl,
+dd {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+}
+
+button,
+input,
+textarea,
+select {
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+picture,
+canvas,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img,
+video {
+  height: auto;
+}
+
+svg {
+  flex-shrink: 0;
+}
+
+textarea {
+  resize: vertical;
+}
+
+::placeholder {
+  color: rgba(148, 163, 184, 0.72);
+  opacity: 1;
+}
+
+
+/* =========================================================
+   Application Layout
+   ========================================================= */
+
+.app-shell {
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text-primary);
+  background-color: var(--background-primary);
+
+  overflow-x: hidden;
+}
+
+@supports (min-height: 100dvh) {
+  .app-shell {
+    min-height: 100dvh;
+  }
+}
+
+@supports (overflow: clip) {
+  .app-shell {
+    overflow-x: clip;
+  }
+}
+
+main {
+  display: block;
+
+  width: 100%;
+  min-width: 0;
+  min-height: 100vh;
+
+  margin: 0;
+  padding: 0;
+
+  color: var(--text-primary);
+  background-color: var(--background-primary);
+}
+
+@supports (min-height: 100dvh) {
+  main {
+    min-height: 100dvh;
+  }
+}
+
+/*
+ * App.jsx assigns this data attribute to each portfolio section.
+ * Individual page components remain responsible for their own spacing.
+ */
+[data-portfolio-section] {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+
+  margin: 0;
+  padding: 0;
+
+  scroll-margin-top: calc(var(--navbar-height) + 8px);
+}
+
+[data-portfolio-section] > * {
+  width: 100%;
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   Text Selection
+   ========================================================= */
+
+::selection {
+  color: var(--selection-text);
+  background-color: var(--accent-color);
+}
+
+::-moz-selection {
+  color: var(--selection-text);
+  background-color: var(--accent-color);
+}
+
+
+/* =========================================================
+   Keyboard Focus
+   ========================================================= */
+
+/*
+ * Component-level Material UI focus styles remain active.
+ * This rule provides a fallback for native and unstyled controls.
+ */
+:where(
+  a,
+  button,
+  input,
+  textarea,
+  select,
+  summary,
+  [tabindex]:not([tabindex="-1"])
+):focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 3px;
+}
+
+:where(
+  input,
+  textarea,
+  select
+):focus-visible {
+  outline-offset: 1px;
+}
+
+
+/* =========================================================
+   Native Form and Autofill Styling
+   ========================================================= */
+
+input,
+textarea,
+select {
+  background-color: transparent;
+}
+
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+textarea:-webkit-autofill,
+textarea:-webkit-autofill:hover,
+textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text-primary);
+
+  caret-color: var(--accent-color);
+
+  box-shadow:
+    0 0 0 1000px #070c1b inset;
+
+  transition:
+    background-color 9999s ease-out 0s;
+}
+
+
+/* =========================================================
+   Accessible Scrollbars
+   ========================================================= */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background:
+    rgba(2, 5, 17, 0.96);
+}
+
+::-webkit-scrollbar-thumb {
+  border:
+    2px solid rgba(2, 5, 17, 0.96);
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(56, 189, 248, 0.72),
+      rgba(139, 92, 246, 0.68)
+    );
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(0, 229, 255, 0.88),
+      rgba(168, 85, 247, 0.82)
+    );
+}
+
+::-webkit-scrollbar-corner {
+  background-color: var(--background-primary);
+}
+
+
+/* =========================================================
+   React Toastify Global Adjustments
+   ========================================================= */
+
+.Toastify__toast-container {
+  max-width: calc(100vw - 24px);
+}
+
+.Toastify__toast {
+  overflow: hidden;
+
+  font-family: inherit;
+}
+
+.Toastify__toast-body {
+  align-items: flex-start;
+
+  min-width: 0;
+
+  padding: 0;
+}
+
+.Toastify__toast-icon {
+  flex-shrink: 0;
+
+  margin-top: 2px;
+}
+
+.Toastify__close-button {
+  flex-shrink: 0;
+
+  color: rgba(255, 255, 255, 0.78);
+  opacity: 1;
+}
+
+.Toastify__close-button:hover {
+  color: var(--accent-color);
+}
+
+.Toastify__progress-bar {
+  border-radius: 999px;
+}
+
+
+/* =========================================================
+   Responsive Navbar Variables
+   ========================================================= */
+
+/* Tablet and small desktop navbar height */
+@media (max-width: 1199.95px) {
+  :root {
+    --navbar-height: 88px;
+  }
+}
+
+/* Mobile navbar height */
+@media (max-width: 599.95px) {
+  :root {
+    --navbar-height: 82px;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  .Toastify__toast-container {
+    right: 12px;
+    left: 12px;
+
+    width: auto;
+    max-width: none;
+
+    padding: 0;
+  }
+
+  .Toastify__toast {
+    margin-bottom: 10px;
+  }
+}
+
+
+/* =========================================================
+   Touch Devices
+   ========================================================= */
+
+@media (hover: none) {
+  /*
+   * Prevent browsers from leaving decorative hover states active
+   * after a touchscreen interaction.
+   */
+  a:hover,
+  button:hover {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+
+/* =========================================================
+   Reduced Motion Accessibility
+   ========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+}
+
+
+/* =========================================================
+   Windows High-Contrast Mode
+   ========================================================= */
+
+@media (forced-colors: active) {
+  :root {
+    --focus-color: Highlight;
+  }
+
+  :where(
+    a,
+    button,
+    input,
+    textarea,
+    select,
+    summary,
+    [tabindex]:not([tabindex="-1"])
+  ):focus-visible {
+    outline:
+      3px solid Highlight;
+  }
+
+  ::selection {
+    color: HighlightText;
+    background-color: Highlight;
+  }
+
+  .Toastify__toast {
+    border:
+      1px solid CanvasText;
+  }
+}
+
+
+/* =========================================================
+   Print Support
+   ========================================================= */
+
+@media print {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root,
+  .app-shell,
+  main {
+    color: #111827;
+    background: #ffffff;
+  }
+
+  body {
+    overflow: visible;
+  }
+
+  [data-portfolio-section] {
+    break-inside: avoid;
+  }
+
+  .Toastify__toast-container {
+    display: none !important;
+  }
+}
